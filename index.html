@@ -176,6 +176,6 @@ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");window.
 const EXTENDED_TEST_URL = "";
 const PERSONAL_SESSION_URL = "";
 $("extended").onclick=()=>{if(EXTENDED_TEST_URL) window.open(EXTENDED_TEST_URL,"_blank"); else alert("Ссылка на расширенный тест будет добавлена после публикации.");};
-$("session").onclick=()=>{if(PERSONAL_SESSION_URL) window.open(PERSONAL_SESSION_URL,"_blank"); else alert("Ссылка на запись на личную сессию будет добавлена после публикации.");};
+if($("session")) $("session").onclick=()=>{if(PERSONAL_SESSION_URL) window.open(PERSONAL_SESSION_URL,"_blank");};
 $("restart").onclick=()=>{index=0;answers=Array(12).fill(null);$("result").classList.add("hidden");$("welcome").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
 </script></body></html>
