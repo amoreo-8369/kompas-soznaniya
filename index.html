@@ -9,7 +9,7 @@
 main{max-width:720px;margin:0 auto;padding:24px 16px 48px}.panel{background:var(--paper);border:1px solid #e8e3eb;border-radius:22px;padding:24px;box-shadow:0 12px 35px #263b3b12}
 .brand{text-align:center;color:var(--teal);letter-spacing:.12em;font-size:12px;text-transform:uppercase}.title{text-align:center;font:500 clamp(30px,7vw,44px)/1.12 Georgia,serif;margin:8px 0}.sub{text-align:center;color:var(--muted);margin:0 0 22px}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 18px;background:var(--teal);color:white;font-weight:600}button.secondary{background:#eee9f7;color:#51466b}button:disabled{opacity:.4;cursor:not-allowed}
-.start{text-align:center}.hero-image{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:16px;margin:0 auto 18px}.result-image{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:16px;margin:18px auto}.foreword{margin:18px 0 22px;text-align:left;background:#f7f3fa;padding:18px;border-radius:16px}.foreword h3{font:500 21px Georgia,serif;color:#51466b;margin:0 0 10px}.foreword p{margin:0 0 10px}.cta{display:grid;gap:10px;margin-top:18px}.cta button{width:100%}.cta button.secondary{background:#eee9f7;color:#51466b}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:0 0 8px}.bar{height:7px;background:#e9e8ed;border-radius:9px;overflow:hidden;margin-bottom:24px}.fill{height:100%;background:var(--teal);width:0;transition:width .2s}
+.start{text-align:center}.hero-image{display:block;width:100%;max-height:430px;object-fit:contain;border-rFFadius:16px;margin:0 auto 18px}.result-image{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:16px;margin:18px auto}.foreword{margin:18px 0 22px;text-align:left;background:#f7f3fa;padding:18px;border-radius:16px}.foreword h3{font:500 21px Georgia,serif;color:#51466b;margin:0 0 10px}.foreword p{margin:0 0 10px}.cta{display:grid;gap:10px;margin-top:18px}.cta button{width:100%}.cta button.secondary{background:#eee9f7;color:#51466b}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:0 0 8px}.bar{height:7px;background:#e9e8ed;border-radius:9px;overflow:hidden;margin-bottom:24px}.fill{height:100%;background:var(--teal);width:0;transition:width .2s}
 h2{font:500 25px/1.25 Georgia,serif;margin:0 0 18px}.choices{display:grid;gap:10px}.choice{width:100%;text-align:left;background:white;color:var(--ink);border:1px solid #dedee5;font-weight:400}.choice.selected{border:2px solid var(--teal);background:#eef8f6}.actions{display:flex;gap:10px;justify-content:space-between;margin-top:22px}.actions button{flex:1}
 .hidden{display:none}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700}.result h2{font-size:30px}.scores{display:grid;gap:10px;margin:18px 0}.scoreline{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;align-items:center}.track{height:9px;border-radius:9px;background:#e9e8ed;overflow:hidden}.track span{display:block;height:100%;background:var(--teal)}.result h3{font:500 21px Georgia,serif;margin:22px 0 6px}.result p{margin:7px 0}.result ul{padding-left:20px}.note{background:var(--lav);padding:14px;border-radius:14px;margin-top:18px;color:#51466b;font-size:14px}.footer{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 0}
 </style>
@@ -53,8 +53,24 @@ h2{font:500 25px/1.25 Georgia,serif;margin:0 0 18px}.choices{display:grid;gap:10
 <div id="details"></div>
 <div class="note">Этот тест — авторский инструмент самонаблюдения. Результат отражает распределение твоих ответов в данный момент, а не фиксированную характеристику личности. Все три направления могут сочетаться и меняться в зависимости от жизненных обстоятельств.</div>
 <div class="cta">
-<button id="extended" class="secondary" type="button">Перейти к расширенному тесту · 36 вопросов</button>
-<button id="session" class="secondary" type="button">Личная встреча с Аморией</button>
+  <h2>Продолжение пути — расширенный тест «Я слышу импульс»</h2>
+
+  <p>Если ты чувствуешь желание глубже исследовать себя, приглашаю тебя пройти расширенный тест из 36 вопросов.</p>
+
+  <p><strong>В стоимость 963 ₽ входит:</strong></p>
+  <ul>
+    <li>Прохождение расширенного теста.</li>
+    <li>Автоматический расчёт ответов.</li>
+    <li>Индивидуальная расшифровка результата.</li>
+    <li>Первичная консультация, чтобы вы сами решили, нужна ли вам личная сессия.</li>
+  </ul>
+
+  <p>Если захочешь обратиться лично, напиши Амории:</p>
+  <p><a href="https://t.me/Amoriya369" target="_blank">@Amoriya369</a></p>
+
+  <p><strong>Стоимость расширенного теста — 963 ₽.</strong></p>
+
+  <button id="extended" class="secondary" type="button" disabled>Оплата пока подключается</button>
 </div>
 <div class="actions"><button id="restart" class="secondary">Пройти заново</button></div>
 </section>
