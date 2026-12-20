@@ -154,7 +154,8 @@ render();
 window.scrollTo({top:0,behavior:"smooth"});
 }catch(e){alert("Не удалось проверить оплату. Попробуй ещё раз.");}
 };
-const item=flat[idx],pct=Math.round((idx+1)/36*100);
+function render(){
+  const item=flat[idx],pct=Math.round((idx+1)/36*100);
 $("counter").textContent=`Вопрос ${idx+1} из 36`;$("percent").textContent=pct+"%";$("fill").style.width=pct+"%";
 $("sectiontag").textContent=item.section;$("question").textContent=item.q[0];$("choices").innerHTML="";
 item.q[1].forEach((label,i)=>{const b=document.createElement("button");b.className="choice"+(answers[idx]===i?" selected":"");b.textContent=labels[i]+". "+label;b.onclick=()=>{answers[idx]=i;renderChoices();};$("choices").appendChild(b);});
