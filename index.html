@@ -177,9 +177,50 @@ $("details").innerHTML="";p.sections.forEach(([head,body])=>{const h=document.cr
 $("quiz").classList.add("hidden");$("result").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
 }
 // Вставь реальные ссылки на расширенный тест и запись на сессию в эти две переменные.
-const EXTENDED_TEST_URL = "";
+const EXTENDED_TEST_URL = "https://amoreo-8369.github.io/kompas-soznaniya/extended-test.html";
 const PERSONAL_SESSION_URL = "";
-$("extended").onclick=()=>{if(EXTENDED_TEST_URL) window.open(EXTENDED_TEST_URL,"_blank"); else alert("Ссылка на расширенный тест будет добавлена после публикации.");};
+
+$("extended").onclick = async () => {
+  const tg = window.Telegram?.WebApp;
+  const initData = tg?.initData;
+
+  if (!initData) {
+    alert("Открой Компас сознания через Telegram-бота.");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://kompas-soznaniya-payments.amoreo8369.workers.dev/create-payment",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ initData })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Не удалось создать платёж.");
+      return;
+    }
+
+    if (data.paid) {
+      window.location.href = EXTENDED_TEST_URL;
+      return;
+    }
+
+    if (data.confirmationUrl) {
+      window.location.href = data.confirmationUrl;
+      return;
+    }
+
+    alert("Не удалось получить ссылку на оплату.");
+  } catch (error) {
+    alert("Ошибка соединения. Попробуй ещё раз.");
+  }
+};
 if($("session")) $("session").onclick=()=>{if(PERSONAL_SESSION_URL) window.open(PERSONAL_SESSION_URL,"_blank");};
 $("restart").onclick=()=>{index=0;answers=Array(12).fill(null);$("result").classList.add("hidden");$("welcome").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
 </script></body></html>
