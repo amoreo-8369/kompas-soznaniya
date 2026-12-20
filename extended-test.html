@@ -136,7 +136,7 @@ let flat=DATA.flatMap((section,si)=>section[1].map((q,qi)=>({section:section[0],
 let idx=0, answers=Array(36).fill(null);
 const $=id=>document.getElementById(id);
 $("begin").onclick=()=>{$("welcome").classList.add("hidden");$("preface").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
-$("#startQuestions").onclick=async()=>{
+$("startQuestions").onclick=async()=>{
 const tg=window.Telegram?.WebApp;
 const initData=tg?.initData;
 if(!initData){alert("Открой тест через Telegram-бота.");return;}
