@@ -136,8 +136,24 @@ let flat=DATA.flatMap((section,si)=>section[1].map((q,qi)=>({section:section[0],
 let idx=0, answers=Array(36).fill(null);
 const $=id=>document.getElementById(id);
 $("begin").onclick=()=>{$("welcome").classList.add("hidden");$("preface").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
-$("startQuestions").onclick=()=>{$("preface").classList.add("hidden");$("quiz").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"});};
-function render(){
+$("#startQuestions").onclick=async()=>{
+const tg=window.Telegram?.WebApp;
+const initData=tg?.initData;
+if(!initData){alert("Открой тест через Telegram-бота.");return;}
+try{
+const r=await fetch("https://kompas-soznaniya-payments.amoreo8369.workers.dev/check-access",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({initData})
+});
+const d=await r.json();
+if(!r.ok||!d.paid){alert("Для прохождения 36 вопросов сначала необходимо оплатить тест.");return;}
+$("#preface").classList.add("hidden");
+$("#quiz").classList.remove("hidden");
+render();
+window.scrollTo({top:0,behavior:"smooth"});
+}catch(e){alert("Не удалось проверить оплату. Попробуй ещё раз.");}
+};
 const item=flat[idx],pct=Math.round((idx+1)/36*100);
 $("counter").textContent=`Вопрос ${idx+1} из 36`;$("percent").textContent=pct+"%";$("fill").style.width=pct+"%";
 $("sectiontag").textContent=item.section;$("question").textContent=item.q[0];$("choices").innerHTML="";
