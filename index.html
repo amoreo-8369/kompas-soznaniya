@@ -213,7 +213,7 @@ $("extended").onclick = async () => {
     }
 
     if (data.confirmationUrl) {
-      window.location.href = data.confirmationUrl;
+     window.Telegram.WebApp.openLink(data.confirmationUrl);
       return;
     }
 
