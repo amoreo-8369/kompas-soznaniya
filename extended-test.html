@@ -148,8 +148,8 @@ body:JSON.stringify({initData})
 });
 const d=await r.json();
 if(!r.ok||!d.paid){alert("Для прохождения 36 вопросов сначала необходимо оплатить тест.");return;}
-$("#preface").classList.add("hidden");
-$("#quiz").classList.remove("hidden");
+$("preface").classList.add("hidden");
+$("quiz").classList.remove("hidden");
 render();
 window.scrollTo({top:0,behavior:"smooth"});
 }catch(e){alert("Не удалось проверить оплату. Попробуй ещё раз.");}
